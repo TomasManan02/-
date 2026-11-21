@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#f5f6fb">
+        <link rel="icon" href="./images/masrofaty_icon.svg">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+            referrerpolicy="no-referrer">
+        <link rel="stylesheet" href="./style.css">
+        <title>مصاريفي</title>
+    </head>
+    <body>
+        <main class="main">
+            <nav class="nav_row">
+                <div class="title">
+                    <h1 class="head"><span>$</span> مصاريفي</h1>
+                    <p class="par">سجّل مصاريفك وتابعها في مكان واحد</p>
+                </div>
+
+                <button id="mode" class="mode" type="button" aria-label="تفعيل الوضع الداكن">
+                    <i class="fa-regular fa-moon" aria-hidden="true"></i>
+                </button>
+            </nav>
+
+            <section id="details" class="details" aria-label="إحصائيات المصاريف">
+                <div class="details_row">
+                    <div class="item primary">
+                        <h4>إجمالي المصاريف</h4>
+                        <h3 id="totalAmount">0 ج.م</h3>
+                    </div>
+                    <div class="item">
+                        <h4>عدد العمليات</h4>
+                        <h3 id="expensesCount">0</h3>
+                    </div>
+                    <div class="item">
+                        <h4>أكبر مصروف</h4>
+                        <h3 id="largestExpense">0 ج.م</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section id="adding" class="add_details">
+                <h3 class="title_add">إضافة مصروف جديد</h3>
+
+                <div class="input_row">
+                    <div class="form_add">
+                        <input type="text" id="description" placeholder="الوصف"
+                                aria-label="وصف المصروف" autocomplete="off">
+
+                        <input type="number" id="amount" placeholder="المبلغ"
+                                aria-label="المبلغ" min="0.01" step="0.01">
+
+                        <select id="category" aria-label="التصنيف">
+                            <option value="" disabled selected>التصنيف</option>
+                            <option value="أكل">أكل</option>
+                            <option value="فواتير">فواتير</option>
+                            <option value="خروجات">خروجات</option>
+                            <option value="كهرباء">كهرباء</option>
+                            <option value="مياه">مياه</option>
+                        </select>
+
+                        <input type="date" id="date" aria-label="تاريخ المصروف">
+
+                        <div class="form_actions">
+                            <button class="btn" id="addBtn" type="button">إضافة</button>
+                            <button class="btn btn-secondary" id="cancelEditBtn"
+                                    type="button" hidden>إلغاء</button>
+                        </div>
+                    </div>
+                    <p id="formMessage" class="form_message" role="status" aria-live="polite"></p>
+                </div>
+            </section>
+
+            <section id="expenses" class="expenses">
+                <h3 class="title_add">قائمة المصاريف</h3>
+                <div class="list" id="expensesList">
+                    <!-- JavaScript adds each expense card here -->
+                </div>
+            </section>
+        </main>
+
+    <script src="./main.js"></script>
+    </body>
+</html>
