@@ -82,6 +82,30 @@ button {
     color: var(--muted);
 }
 
+.header_actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.install_btn {
+    min-height: 46px;
+    padding: 9px 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #fff;
+    background: var(--brand);
+    border: 0;
+    border-radius: 14px;
+    font-weight: 600;
+}
+
+.install_btn[hidden] {
+    display: none;
+}
+
 .mode {
     width: 48px;
     height: 48px;
@@ -265,7 +289,7 @@ button {
     border-color: var(--line);
 }
 
-.expense_info {
+.expense-info {
     min-width: 0;
     display: flex;
     align-items: center;
@@ -415,4 +439,11 @@ button {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+
+@media (max-width: 480px) {
+    .header_actions { gap: 7px; }
+    .install_btn { min-height: 42px; padding: 8px 10px; font-size: .85rem; }
+    .mode { width: 44px; height: 44px; flex-basis: 44px; }
 }

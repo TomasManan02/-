@@ -1,5 +1,5 @@
 // ================================
-// 1) Select Elements HTML
+// 1) تحديد عناصر HTML
 // ================================
 const darkMode = document.getElementById("mode");
 const expensesList = document.getElementById("expensesList");
@@ -26,7 +26,7 @@ let expenses = loadExpenses();
 let editingExpenseId = null;
 
 // ================================
-// 3)  Loading Data from LocalStorage
+// 3) تحميل البيانات من LocalStorage
 // ================================
 function loadExpenses() {
     try {
@@ -38,13 +38,13 @@ function loadExpenses() {
     }
 }
 
-// Save Expenses
+// حفظ المصاريف
 function saveExpenses() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses));
 }
 
 // ================================
-// 4) Light & Dark Mode
+// 4) الوضع الفاتح والداكن
 // ================================
 darkMode.addEventListener("click", () => {
     document.body.classList.toggle("active");
@@ -62,7 +62,7 @@ darkMode.addEventListener("click", () => {
 });
 
 // ================================
-// 5) Add & UpDate Expenses
+// 5) إضافة مصروف أو حفظ التعديل
 // ================================
 addBtn.addEventListener("click", () => {
     const expenseData = {
@@ -72,7 +72,7 @@ addBtn.addEventListener("click", () => {
         date: dateInput.value
     };
 
-    // cheack data
+    // التحقق من صحة البيانات
     if (
         !expenseData.description ||
         !Number.isFinite(expenseData.amount) ||
@@ -85,7 +85,7 @@ addBtn.addEventListener("click", () => {
     }
 
     if (editingExpenseId) {
-        // Editing ExpenseId
+        // تعديل المصروف الموجود بدل إنشاء مصروف جديد
         expenses = expenses.map((expense) => {
             if (expense.id === editingExpenseId) {
                 return { ...expense, ...expenseData };
@@ -95,7 +95,7 @@ addBtn.addEventListener("click", () => {
 
         showMessage("تم تعديل المصروف بنجاح.", "success");
     } else {
-        // Create Array & Add in Array
+        // إنشاء مصروف جديد وإضافته إلى المصفوفة
         const newExpense = {
             id: createExpenseId(),
             ...expenseData
@@ -119,9 +119,10 @@ function createExpenseId() {
 }
 
 // ================================
-// 6) show all Expenses
+// 6) عرض كل المصاريف
 // ================================
 function renderExpenses() {
+    // نفرغ القائمة ثم نعيد بناءها من البيانات
     expensesList.innerHTML = "";
 
     if (expenses.length === 0) {
@@ -315,4 +316,43 @@ function resetForm() {
     cancelEditBtn.hidden = true;
 }
 
+// ================================
+// 10) تشغيل التطبيق أول مرة
+// ================================
 renderExpenses();
+
+
+// ================================
+// 11) تثبيت التطبيق كـ PWA
+// ================================
+let installPrompt = null;
+const installBtn = document.getElementById("installBtn");
+
+window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    installPrompt = event;
+    if (installBtn) installBtn.hidden = false;
+});
+
+if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+        if (!installPrompt) return;
+        installPrompt.prompt();
+        await installPrompt.userChoice;
+        installPrompt = null;
+        installBtn.hidden = true;
+    });
+}
+
+window.addEventListener("appinstalled", () => {
+    if (installBtn) installBtn.hidden = true;
+    installPrompt = null;
+});
+
+// تسجيل Service Worker لتخزين ملفات التطبيق ودعم فتحه بدون إنترنت بعد أول زيارة
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .catch((error) => console.error("تعذر تسجيل Service Worker:", error));
+    });
+}
